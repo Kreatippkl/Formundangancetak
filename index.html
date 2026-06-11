@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Data Pengantin - Kreatip.pkl</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style-cetak.css">
+</head>
+<body class="bg-light">
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center mb-4">
+                    <img src="img/logo-kreatip.png" alt="Logo" style="height: 50px;">
+                </div>
+
+                    <div class="card-header border-0 pt-4">
+                        <div class="step-indicator px-3">
+                            <div class="step-progress-line" id="line-progress"></div>
+                            
+                            <div class="step active" data-step="1">1</div>
+                            <div class="step" data-step="2">2</div>
+                            <div class="step" data-step="3">3</div>
+                            <div class="step" data-step="4">4</div>
+                            <div class="step" data-step="5">5</div>
+                            <!-- <div class="step" data-step="6">6</div> -->
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <form id="weddingForm">
+                            <div class="form-step" id="step-1">
+                                <h5 class="fw-bold mb-3">Step 1: Data Mempelai Wanita</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Urutan Nama</label>
+                                    <select class="form-select" id="urutan_nama">
+                                        <option>Wanita & Pria</option>
+                                        <option>Pria & Wanita</option>
+                                    </select>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6"><input type="text" class="form-control" id="panggilan_wanita" placeholder="Nama Panggilan Wanita" required></div>
+                                    <div class="col-md-6"><input type="text" class="form-control" id="lengkap_wanita" placeholder="Nama Lengkap Wanita" required></div>
+                                    <div class="col-md-4"><input type="text" class="form-control" id="putri_ke" placeholder="Putri Ke-" required></div>
+                                    <div class="col-md-4"><input type="text" class="form-control" id="ayah_wanita" placeholder="Nama Ayah" required></div>
+                                    <div class="col-md-4"><input type="text" class="form-control" id="ibu_wanita" placeholder="Nama Ibu" required></div>
+                                    <div class="col-md-6"><input type="text" class="form-control" id="alamat_wanita" placeholder="Alamat Mempelai Wanita" required></div>
+                                </div>
+                                <div class="mt-4 d-flex justify-content-end">
+                                    <button type="button" class="btn btn-primary next-btn">Lanjutkan</button>
+                                </div>
+                            </div>
+
+                            <div class="form-step d-none" id="step-2">
+                                <h5 class="fw-bold mb-3">Step 2: Data Mempelai Pria</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6"><input type="text" class="form-control" id="panggilan_pria" placeholder="Nama Panggilan Pria" required></div>
+                                    <div class="col-md-6"><input type="text" class="form-control" id="lengkap_pria" placeholder="Nama Lengkap Pria" required></div>
+                                    <div class="col-md-4"><input type="text" class="form-control" id="putra_ke" placeholder="Putra Ke-" required></div>
+                                    <div class="col-md-4"><input type="text" class="form-control" id="ayah_pria" placeholder="Nama Ayah" required></div>
+                                    <div class="col-md-4"><input type="text" class="form-control" id="ibu_pria" placeholder="Nama Ibu" required></div>
+                                    <div class="col-md-6"><input type="text" class="form-control" id="alamat_pria" placeholder="Alamat Mempelai Pria" required></div>
+                                </div>
+                                <div class="mt-4 d-flex justify-content-between">
+                                    <button type="button" class="btn btn-secondary prev-btn">Kembali</button>
+                                    <button type="button" class="btn btn-primary next-btn">Lanjutkan</button>
+                                </div>
+                            </div>
+
+                            <div class="form-step d-none" id="step-3">
+                                <h5 class="fw-bold mb-3">Step 3: Akad / Pemberkatan</h5>
+                                <div class="mb-3">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="acara1" id="akad" value="Akad Nikah" checked>
+                                        <label class="form-check-label" for="akad">Akad Nikah</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="acara1" id="pemberkatan" value="Pemberkatan">
+                                        <label class="form-check-label" for="pemberkatan">Pemberkatan</label>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6"><label class="small">Tanggal</label><input type="date" class="form-control" id="tgl_akad"></div>
+                                    <div class="col-md-6"><label class="small">Waktu</label><input type="text" class="form-control" id="jam_akad" placeholder="09:00 - Selesai"></div>
+                                    <div class="col-12"><input type="text" class="form-control" id="tempat_akad" placeholder="Tempat / Lokasi"></div>
+                                    <div class="col-12"><textarea class="form-control" id="alamat_akad" placeholder="Alamat Lengkap"></textarea></div>
+                                </div>
+                                <div class="mt-4 d-flex justify-content-between">
+                                    <button type="button" class="btn btn-secondary prev-btn">Kembali</button>
+                                    <button type="button" class="btn btn-primary next-btn">Lanjutkan</button>
+                                </div>
+                            </div>
+
+                            <div class="form-step d-none" id="step-4">
+                                <h5 class="fw-bold mb-3">Step 4: Resepsi / Ramah Tamah</h5>
+                                <div class="mb-3">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="acara2" id="resepsi" value="Resepsi" checked>
+                                        <label class="form-check-label" for="resepsi">Resepsi</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="acara2" id="ramah" value="Ramah Tamah">
+                                        <label class="form-check-label" for="ramah">Ramah Tamah</label>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6"><label class="small">Tanggal</label><input type="date" class="form-control" id="tgl_resepsi"></div>
+                                    <div class="col-md-6"><label class="small">Waktu</label><input type="text" class="form-control" id="jam_resepsi" placeholder="11:00 - Selesai"></div>
+                                    <div class="col-12"><input type="text" class="form-control" id="tempat_resepsi" placeholder="Tempat Acara"></div>
+                                    <div class="col-12"><textarea class="form-control" id="alamat_resepsi" placeholder="Alamat Lengkap"></textarea></div>
+                                </div>
+                                <div class="mt-4 d-flex justify-content-between">
+                                    <button type="button" class="btn btn-secondary prev-btn">Kembali</button>
+                                    <button type="button" class="btn btn-primary next-btn">Lanjutkan</button>
+                                </div>
+                            </div>
+                            <div class="form-step d-none" id="step-5">
+                                <h5 class="fw-bold mb-3">Step 5: Link Maps Tempat Acara</h5>
+                                
+                                <div class="row g-3">
+                                    <div class="col-12"><input type="text" class="form-control" id="maps_resepsi" placeholder="Link Google Maps"></div>
+                                    <div class="col-12"><input type="text" class="form-control" id="catatan" placeholder="Catatan lainnya"></div>
+                                </div>
+                                <div class="mt-4 d-flex justify-content-between">
+                                    <button type="button" class="btn btn-secondary prev-btn">Kembali</button>
+                                    <button type="button" id="submitWA" class="btn btn-success px-4">Kirim Ke WhatsApp</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWelcome" data-bs-backdrop="static" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="modal-body p-4 text-center">
+                    <i class="bi bi-info-circle text-primary fs-1"></i>
+                    <p class="mt-3">Dimohon untuk memperhatikan penulisan huruf besar dan kecilnya saat mengisi data calon pengantin ya kak, kami hanya meng-copy dan paste dari formulir ini.</p>
+                    <button class="btn btn-primary w-100" id="btnOk">Oke</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalInstruction" data-bs-backdrop="static" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-primary text-white"><h5 class="modal-title">PETUNJUK PENGIRIMAN</h5></div>
+                <div class="modal-body">
+                    <ol class="small">
+                        <li>Jika formulir tidak ingin diisi, ketik tanda strip ( - )</li>
+                        <li>Klik "Kirim ke WhatsApp" dan izinkan untuk membuka aplikasi.</li>
+                        <li>Pilih kontak kami dan klik Kirim.</li>
+                    </ol>
+                    <button class="btn btn-success w-100" data-bs-dismiss="modal">Mulai</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- TOAST ERROR -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+
+        <div id="errorToast" class="toast text-bg-danger">
+            <div class="toast-header">
+                <strong class="me-auto">Peringatan</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+
+            <div class="toast-body">
+                Silakan lengkapi semua data terlebih dahulu.
+            </div>
+        </div>
+
+    </div>
+<footer class="bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-4 mb-4">
+                    <img src="img/logo-kreatip.png" alt="Kreatip.pkl Logo" class="footer-logo mb-3">
+                    <p class="text-secondary small">Solusi undangan pernikahan modern, cepat, dan terpercaya di Indonesia.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold">Hubungi Kami</h5>
+                    <a href="https://wa.me/6282322735346"
+       target="_blank"
+       class="d-block text-decoration-none text-white mb-2">
+        <i class="bi bi-whatsapp text-success me-2"></i>
+        Admin 1 Kreatip.pkl
+    </a>
+                    <a href="https://wa.me/6285602531776"
+       target="_blank"
+       class="d-block text-decoration-none text-white mb-2">
+        <i class="bi bi-whatsapp text-success me-2"></i>
+        Admin 2 Kreatip.pkl
+    </a>
+
+    <a href="https://www.instagram.com/kreatip.pkl?igsh=MW5lMWwxMTRjdDFhNQ=="
+       target="_blank"
+       class="d-block text-decoration-none text-white">
+        <i class="bi bi-instagram text-danger me-2"></i>
+        @kreatip.pkl
+    </a>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <p class="text-center small text-secondary mt-3">&copy; kraetip.pkl 2026. Dibuat dengan ❤️</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script-cetak.js"></script>
+</body>
+</html>
